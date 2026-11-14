@@ -1,7 +1,9 @@
 [project]
 name = "file-organizer"
 version = "0.1.0"
-description = "Add your description here"
+description = "一个基于 Python 标准库的文件自动整理脚本"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.15"
 dependencies = []
