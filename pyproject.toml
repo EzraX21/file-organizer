@@ -5,5 +5,5 @@ description = "一个基于 Python 标准库的文件自动整理脚本"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.15"
+requires-python = ">=3.9"
 dependencies = []
