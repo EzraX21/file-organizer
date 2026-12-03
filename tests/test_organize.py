@@ -33,9 +33,7 @@ def test_organize_moves_files_by_category(demo_root: Path) -> None:
     assert (demo_root / "downloads" / "README").exists()
 
 
-def test_dry_run_does_not_move_anything(
-    demo_root: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
+def test_dry_run_does_not_move_anything(demo_root: Path, capsys) -> None:
     main.organize(demo_root, dry_run=True)
 
     out = capsys.readouterr().out
@@ -60,7 +58,7 @@ def test_missing_downloads_dir_exits(tmp_path: Path) -> None:
         main.organize(tmp_path)
 
 
-def test_empty_downloads_dir_is_noop(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_empty_downloads_dir_is_noop(tmp_path: Path, capsys) -> None:
     (tmp_path / "downloads").mkdir()
 
     assert main.organize(tmp_path) == {}
