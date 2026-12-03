@@ -4,6 +4,8 @@
 ``FILE_ORGANIZER_PATH`` 指定别的根目录。
 """
 
+from __future__ import annotations
+
 import argparse
 import os
 import shutil
