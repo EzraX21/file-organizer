@@ -14,12 +14,73 @@ DEFAULT_ROOT = Path(__file__).resolve().parent
 
 # 文件分类字典
 FILE_CATEGORIES = {
-    "Pictures": {".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".heic", ".heif", ".svg", ".ico", ".tiff", ".tif"},
-    "Videos": {".mp4", ".mkv", ".avi", ".mov", ".wmv", ".flv", ".webm", ".m4v", ".3gp", ".mpeg", ".mpg"},
+    "Pictures": {
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".gif",
+        ".webp",
+        ".bmp",
+        ".heic",
+        ".heif",
+        ".svg",
+        ".ico",
+        ".tiff",
+        ".tif",
+    },
+    "Videos": {
+        ".mp4",
+        ".mkv",
+        ".avi",
+        ".mov",
+        ".wmv",
+        ".flv",
+        ".webm",
+        ".m4v",
+        ".3gp",
+        ".mpeg",
+        ".mpg",
+    },
     "Audios": {".mp3", ".wav", ".flac", ".aac", ".ogg", ".m4a", ".wma", ".opus", ".aiff"},
-    "Documents": {".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".txt", ".md", ".csv", ".rtf", ".odt", ".epub", ".pages", ".numbers", ".key"},
+    "Documents": {
+        ".pdf",
+        ".doc",
+        ".docx",
+        ".xls",
+        ".xlsx",
+        ".ppt",
+        ".pptx",
+        ".txt",
+        ".md",
+        ".csv",
+        ".rtf",
+        ".odt",
+        ".epub",
+        ".pages",
+        ".numbers",
+        ".key",
+    },
     "Archives": {".zip", ".rar", ".7z", ".tar", ".gz", ".bz2", ".xz", ".iso"},
-    "Code": {".py", ".js", ".ts", ".html", ".css", ".java", ".c", ".cpp", ".h", ".go", ".rs", ".json", ".xml", ".yml", ".yaml", ".sh", ".bat", ".ipynb"},
+    "Code": {
+        ".py",
+        ".js",
+        ".ts",
+        ".html",
+        ".css",
+        ".java",
+        ".c",
+        ".cpp",
+        ".h",
+        ".go",
+        ".rs",
+        ".json",
+        ".xml",
+        ".yml",
+        ".yaml",
+        ".sh",
+        ".bat",
+        ".ipynb",
+    },
     "Executables": {".exe", ".msi", ".dmg", ".pkg", ".deb", ".rpm", ".apk"},
 }
 
@@ -35,9 +96,7 @@ DESTINATIONS = {
 }
 
 # 后缀 -> 分类，启动时从 FILE_CATEGORIES 反查出来
-EXT_TO_CATEGORY = {
-    ext: category for category, exts in FILE_CATEGORIES.items() for ext in exts
-}
+EXT_TO_CATEGORY = {ext: category for category, exts in FILE_CATEGORIES.items() for ext in exts}
 
 
 def organize(root: Path, dry_run: bool = False) -> dict[str, int]:
@@ -87,9 +146,7 @@ def organize(root: Path, dry_run: bool = False) -> dict[str, int]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(
-        description="按后缀把 downloads/ 里的文件归类到对应文件夹。"
-    )
+    parser = argparse.ArgumentParser(description="按后缀把 downloads/ 里的文件归类到对应文件夹。")
     parser.add_argument(
         "-p",
         "--path",
